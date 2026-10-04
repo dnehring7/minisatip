@@ -48,6 +48,7 @@ typedef struct struct_streams {
     int64_t wtime;
     std::atomic<int64_t> rtime; // stream timeout, read_rtsp() sets it unlocked
     int64_t rtcp_wtime;
+    int64_t clean_since; // --clean-psi PMT window start, 0 = arm it next
     int64_t last_init_hw;
     int do_play;
     int start_streaming;
